@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday My love sofuuu babayyy ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffd1dc 0%, #ffe6eb 50%, #ffc2d1 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #4a2535;
+    }
+
+    /* Floating Background Hearts */
+    .bg-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      color: rgba(255, 77, 109, 0.25);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Main Phone Card Container */
+    .phone-frame {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 390px;
+      height: 92vh;
+      max-height: 760px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 36px;
+      box-shadow: 0 20px 50px rgba(255, 77, 109, 0.3);
+      border: 4px solid #fff;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1, h2 {
+      font-family: 'Dancing Script', cursive;
+      color: #ff3366;
+    }
+
+    h1 { font-size: 2.3rem; margin-bottom: 6px; }
+    h2 { font-size: 2rem; margin-bottom: 10px; }
+    p { font-size: 0.95rem; color: #6d3b4e; line-height: 1.5; }
+
+    .btn {
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.96); }
+
+    /* Screen 1: Lock & Heart QR */
+    .heart-qr {
+      width: 155px;
+      height: 155px;
+      margin: 15px auto;
+      background: #fff0f3;
+      border-radius: 24px;
+      border: 2px dashed #ff758f;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+
+    /* Screen 2: Passcode */
+    .pass-dots {
+      display: flex;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #ff4d6d;
+      transition: background 0.2s;
+    }
+
+    .dot.filled { background: #ff4d6d; }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 65px);
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .key {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      border: none;
+      background: #fff0f3;
+      color: #ff3366;
+      font-size: 1.3rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 77, 109, 0.12);
+      transition: 0.15s;
+    }
+
+    .key:active { background: #ff4d6d; color: white; transform: scale(0.92); }
+
+    /* Screen 3: Birthday Greeting & Memories */
+    .bear-card {
+      background: #fff5f7;
+      border-radius: 24px;
+      padding: 16px;
+      border: 2px solid #ffc2d1;
+      margin: 10px 0;
+      width: 100%;
+    }
+
+    .cute-icons {
+      font-size: 2.8rem;
+      margin: 4px 0;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Screen 4: Balloons */
+    .balloon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+      margin: 16px 0;
+    }
+
+    .balloon {
+      height: 105px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: inset -6px -6px 15px rgba(0,0,0,0.15), 0 8px 15px rgba(255,77,109,0.25);
+      transition: transform 0.25s;
+      position: relative;
+    }
+
+    .balloon::after {
+      content: "▼";
+      position: absolute;
+      bottom: -12px;
+      font-size: 12px;
+      color: inherit;
+    }
+
+    .balloon.popped {
+      background: #fff0f3 !important;
+      color: #ff3366;
+      border: 2px dashed #ff758f;
+      box-shadow: none;
+      transform: scale(1.05);
+    }
+    .balloon.popped::after { content: ""; }
+
+    /* Screen 5: Candle Blow */
+    .cake-container {
+      margin: 20px 0 10px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .candle {
+      width: 16px;
+      height: 50px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff4d6d 5px, #ff4d6d 10px);
+      margin: 0 auto;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .flame {
+      width: 18px;
+      height: 28px;
+      background: radial-gradient(circle at 50% 80%, #fff700, #ff8800, #ff2200);
+      border-radius: 50% 50% 20% 20%;
+      position: absolute;
+      top: -28px;
+      left: -1px;
+      box-shadow: 0 0 20px #ffaa00;
+      animation: flicker 0.3s infinite alternate;
+    }
+
+    .flame.out { display: none; }
+
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-2deg); }
+      to { transform: scale(1.08) rotate(2deg); }
+    }
+
+    .cake-body {
+      width: 160px;
+      height: 70px;
+      background: linear-gradient(to bottom, #ff8fa3, #ff4d6d);
+      border-radius: 16px 16px 8px 8px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow: 0 10px 20px rgba(255,77,109,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .cake-body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: #fff;
+      border-radius: 16px 16px 12px 12px;
+    }
+
+    /* Screen 6: Rose Bouquet */
+    .bouquet-box {
+      position: relative;
+      margin: 10px 0;
+    }
+
+    .roses-emoji {
+      font-size: 5rem;
+      filter: drop-shadow(0 10px 15px rgba(255, 51, 102, 0.3));
+    }
+
+    .floating-note {
+      background: #fff0f3;
+      border: 1.5px solid #ff8fa3;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #d62856;
+      margin: 4px auto;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    /* Screen 7: Love Letter */
+    .letter-paper {
+      background: #fff9fa;
+      border: 2px solid #ffc2d1;
+      border-radius: 20px;
+      padding: 18px;
+      text-align: left;
+      width: 100%;
+      box-shadow: inset 0 0 20px rgba(255, 194, 209, 0.3);
+      margin: 8px 0;
+    }
+
+    .letter-paper p {
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: #592a3c;
+    }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.4rem;
+      color: #ff3366;
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    /* Screen 8: Final Gift */
+    .gift-box {
+      font-size: 5.5rem;
+      cursor: pointer;
+      transition: transform 0.3s;
+      margin: 15px 0;
+    }
+
+    .gift-box:hover { transform: scale(1.1) rotate(5deg); }
+
+    .final-reveal {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <div class="phone-frame">
+    <!-- SCREEN 1: LOCK SCREEN -->
+    <div class="screen active" id="screen1">
+      <p style="font-weight:600; color:#ff4d6d;">✨ A Special Surprise ✨</p>
+      <h1>Sofuuu's Birthday!</h1>
+      <div class="heart-qr">
+        <span style="font-size: 3rem;">💖</span>
+        <span style="font-size: 0.72rem; color:#ff4d6d; font-weight:600;">SCAN / TAP HEART</span>
+      </div>
+      <p>Made with love just for you.<br>Ready to unlock your surprise?</p>
+      <button class="btn" onclick="goToScreen(2)">Unlock Card 🔒</button>
+    </div>
+
+    <!-- SCREEN 2: PASSCODE (1433) -->
+    <div class="screen" id="screen2">
+      <h2>Enter Passcode</h2>
+      <p>Hint: Special 4-digit code (1433)</p>
+      <div class="pass-dots" id="passDots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <p id="passError" style="color:#e60039; font-size:0.8rem; height:18px;"></p>
+      <div class="keypad">
+        <button class="key" onclick="pressKey('1')">1</button>
+        <button class="key" onclick="pressKey('2')">2</button>
+        <button class="key" onclick="pressKey('3')">3</button>
+        <button class="key" onclick="pressKey('4')">4</button>
+        <button class="key" onclick="pressKey('5')">5</button>
+        <button class="key" onclick="pressKey('6')">6</button>
+        <button class="key" onclick="pressKey('7')">7</button>
+        <button class="key" onclick="pressKey('8')">8</button>
+        <button class="key" onclick="pressKey('9')">9</button>
+        <button class="key" onclick="clearPass()">C</button>
+        <button class="key" onclick="pressKey('0')">0</button>
+        <button class="key" onclick="checkPass()">❤️</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: BIRTHDAY GREETING & MEMORIES -->
+    <div class="screen" id="screen3">
+      <h1>Happy Birthday</h1>
+      <p style="font-size: 1.15rem; color: #ff3366; font-weight: 600; margin-bottom: 10px;">
+        My love sofuuu babayyy ❤️
+      </p>
+
+      <div class="bear-card">
+        <div class="cute-icons">🧸🎂🐰</div>
+        <p style="font-size:0.85rem; margin-top:4px;">Sweet, Loyal, Always there 💕</p>
+        
+        <!-- Photo Memories -->
+        <div style="display: flex; gap: 10px; width: 100%; justify-content: center; margin-top: 10px;">
+          <img src="https://i.imgur.com/3rWUETr.jpeg" style="width: 48%; height: 140px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" alt="Memory 1">
+          <img src="https://i.imgur.com/vn0xhq7.jpeg" style="width: 48%; height: 140px; border-radius: 12px; object-fit: cover; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" alt="Memory 2">
+        </div>
+      </div>
+
+      <p style="font-weight:600; margin-top:4px;">Are you excited for what's next?</p>
+      <button class="btn" onclick="goToScreen(4)">Yes, Show Me! 🎉</button>
+    </div>
+
+    <!-- SCREEN 4: POP BALLOONS -->
+    <div class="screen" id="screen4">
+      <h2>Pop the Balloons!</h2>
+      <p>Tap all 4 balloons to reveal a secret message 🎈</p>
+      <div class="balloon-grid">
+        <div class="balloon" style="background:#ff4d6d;" onclick="popBalloon(this, 'You')">🎈</div>
+        <div class="balloon" style="background:#ff758f;" onclick="popBalloon(this, 'are')">🎈</div>
+        <div class="balloon" style="background:#ff8fa3;" onclick="popBalloon(this, 'so')">🎈</div>
+        <div class="balloon" style="background:#ff3366;" onclick="popBalloon(this, 'special ❤️')">🎈</div>
+      </div>
+      <button class="btn" id="balloonNextBtn" style="display:none;" onclick="goToScreen(5)">Next Surprise ✨</button>
+    </div>
+
+    <!-- SCREEN 5: BLOW OUT CANDLE -->
+    <div class="screen" id="screen5">
+      <h2>Make a Wish! 🕯️</h2>
+      <p id="micStatus">Blow into the mic (or tap the candle) to blow it out!</p>
+      
+      <div class="cake-container" onclick="blowOutCandle()">
+        <div class="candle">
+          <div class="flame" id="candleFlame"></div>
+        </div>
+        <div class="cake-body">Sofuuu 🍓</div>
+      </div>
+
+      <button class="btn" id="micBtn" onclick="startMic()">🎤 Enable Mic to Blow</button>
+      <button class="btn" id="candleNextBtn" style="display:none;" onclick="goToScreen(6)">Yay! Continue 🌹</button>
+    </div>
+
+    <!-- SCREEN 6: ROSE BOUQUET -->
+    <div class="screen" id="screen6">
+      <h2>Your Rose Bouquet</h2>
+      <p>Freshly picked for the sweetest soul 🌸</p>
+      <div class="bouquet-box">
+        <div class="roses-emoji">💐</div>
+        <div class="floating-note">Happy Birthday Sofuuu ❤️</div><br>
+        <div class="floating-note">Stay cute & smiling always ✨</div><br>
+        <div class="floating-note">You deserve all the happiness 🐰</div>
+      </div>
+      <button class="btn" onclick="goToScreen(7)">Read My Letter 💌</button>
+    </div>
+
+    <!-- SCREEN 7: HEARTFELT LETTER -->
+    <div class="screen" id="screen7">
+      <h2>A Message From My Heart</h2>
+      <div class="letter-paper">
+        <p><strong>Dear Sofuuu,</strong></p>
+        <p>On your special day, I just want to remind you how truly amazing, sweet, and precious you are. Having someone so loyal and always there makes every single day brighter.</p>
+        <p>May your year ahead be filled with endless laughter, strawberry cake moments, and every dream your heart wishes for.</p>
+        <div class="signature">Your Special Someone ❤️</div>
+      </div>
+      <button class="btn" onclick="goToScreen(8)">One Last Thing... 🎁</button>
+    </div>
+
+    <!-- SCREEN 8: FINAL GIFT -->
+    <div class="screen" id="screen8">
+      <h2>One Last Thing...</h2>
+      <p id="tapGiftText">Tap the gift box to open!</p>
+      <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
+      
+      <div class="final-reveal" id="finalReveal">
+        <h1 style="font-size:2rem;">Lots of love for you ❤️</h1>
+        <p style="font-weight:600; color:#ff3366; font-size:1rem;">Once again, Happy Birthday Sofuuu!</p>
+        <button class="btn" onclick="location.reload()">Replay Card 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Floating background hearts
+    const bgHearts = document.getElementById('bgHearts');
+    for (let i = 0; i < 18; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 18 + 12) + 'px';
+      heart.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      heart.style.animationDelay = (Math.random() * 5) + 's';
+      bgHearts.appendChild(heart);
+    }
+
+    // Screen Navigation
+    function goToScreen(num) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen' + num).classList.add('active');
+    }
+
+    // Passcode Logic (1433)
+    let enteredPass = "";
+    const correctPass = "1433";
+
+    function pressKey(num) {
+      if (enteredPass.length < 4) {
+        enteredPass += num;
+        updateDots();
+        if (enteredPass.length === 4) {
+          setTimeout(checkPass, 250);
+        }
+      }
+    }
+
+    function clearPass() {
+      enteredPass = "";
+      document.getElementById('passError').innerText = "";
+      updateDots();
+    }
+
+    function updateDots() {
+      const dots = document.querySelectorAll('.dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('filled', idx < enteredPass.length);
+      });
+    }
+
+    function checkPass() {
+      if (enteredPass === correctPass) {
+        goToScreen(3);
+      } else {
+        document.getElementById('passError').innerText = "Wrong passcode! Try 1433 💕";
+        enteredPass = "";
+        updateDots();
+      }
+    }
+
+    // Balloon Pop Logic
+    let poppedCount = 0;
+    function popBalloon(el, word) {
+      if (!el.classList.contains('popped')) {
+        el.classList.add('popped');
+        el.innerText = word;
+        poppedCount++;
+        if (poppedCount === 4) {
+          document.getElementById('balloonNextBtn').style.display = 'inline-block';
+        }
+      }
+    }
+
+    // Candle Blow Logic
+    let candleOut = false;
+    function blowOutCandle() {
+      if (candleOut) return;
+      candleOut = true;
+      document.getElementById('candleFlame').classList.add('out');
+      document.getElementById('micStatus').innerText = "🎉 Wish made! The candle is out!";
+      document.getElementById('micBtn').style.display = 'none';
+      document.getElementById('candleNextBtn').style.display = 'inline-block';
+    }
+
+    async function startMic() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        document.getElementById('micStatus').innerText = "🌬️ Blow into your phone's mic now!";
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const analyser = audioCtx.createAnalyser();
+        const mic = audioCtx.createMediaStreamSource(stream);
+        mic.connect(analyser);
+        const data = new Uint8Array(analyser.frequencyBinCount);
+
+        function detectBlow() {
+          if (candleOut) {
+            stream.getTracks().forEach(t => t.stop());
+            return;
+          }
+          analyser.getByteFrequencyData(data);
+          let sum = data.reduce((a, b) => a + b, 0);
+          let avg = sum / data.length;
+          if (avg > 45) {
+            blowOutCandle();
+          } else {
+            requestAnimationFrame(detectBlow);
+          }
+        }
+        detectBlow();
+      } catch (err) {
+        document.getElementById('micStatus').innerText = "Mic blocked—just tap the candle to blow it out! 🕯️";
+      }
+    }
+
+    // Final Gift Reveal
+    function openGift() {
+      document.getElementById('giftBox').innerText = "🎊💖🎊";
+      document.getElementById('tapGiftText').style.display = 'none';
+      document.getElementById('finalReveal').style.display = 'block';
+    }
+  </script>
+</body>
+          </html>
+          
